@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>StadiumGPT AI - FIFA World Cup 2026</title>
+<meta name="description" content="Your Smart AI Companion for FIFA World Cup 2026" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%E2%9A%BD</text></svg>" />
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+<!-- Toast container -->
+<div id="toast-container" class="toast-container"></div>
+
+<!-- Loading spinner overlay -->
+<div id="loading-overlay" class="loading-overlay hidden">
+  <div class="spinner"></div>
+</div>
+
+<!-- Navigation Bar -->
+<header class="navbar">
+  <div class="navbar-inner">
+    <div class="brand">
+      <span class="brand-icon">⚽</span>
+      <span class="brand-text">StadiumGPT <span class="brand-accent">AI</span></span>
+    </div>
+    <nav class="nav-links" id="nav-links">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#chatbot" class="nav-link">AI Chat</a>
+      <a href="#navigation" class="nav-link">Navigation</a>
+      <a href="#crowd" class="nav-link">Crowd</a>
+      <a href="#accessibility" class="nav-link">Accessibility</a>
+      <a href="#transportation" class="nav-link">Transport</a>
+      <a href="#sustainability" class="nav-link">Sustainability</a>
+      <a href="#admin" class="nav-link">Admin</a>
+    </nav>
+    <div class="navbar-actions">
+      <button id="dark-mode-toggle" class="icon-btn" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
+      <div class="lang-select-wrap">
+        <button id="lang-select-btn" class="icon-btn" title="Language" aria-label="Choose chat language" aria-haspopup="true" aria-expanded="false">🌐</button>
+        <div class="lang-popover" id="lang-popover">
+          <button class="lang-popover-item" data-language="English">English</button>
+          <button class="lang-popover-item" data-language="Spanish">Spanish</button>
+          <button class="lang-popover-item" data-language="French">French</button>
+          <button class="lang-popover-item" data-language="Arabic">Arabic</button>
+          <button class="lang-popover-item" data-language="Hindi">Hindi</button>
+        </div>
+      </div>
+      <button class="hamburger" id="hamburger-btn" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO / HOME -->
+<section id="home" class="hero">
+  <div class="hero-bg-gradient"></div>
+  <div class="hero-content">
+    <div class="hero-badge">FIFA World Cup 2026</div>
+    <h1 class="hero-title">StadiumGPT <span class="text-gradient">AI</span></h1>
+    <p class="hero-tagline">Your Smart AI Companion for FIFA World Cup 2026</p>
+    <p class="hero-subtext">
+      Real-time navigation, crowd intelligence, accessibility support, multilingual
+      assistance and sustainability insights - all powered by Generative AI.
+    </p>
+    <div class="hero-actions">
+      <a href="#chatbot" class="btn btn-gradient">Ask StadiumGPT AI</a>
+      <a href="#admin" class="btn btn-outline">View Live Dashboard</a>
+    </div>
+  </div>
+
+  <div class="hero-stats" id="hero-stats">
+    <div class="stat-card glass">
+      <div class="stat-value" data-target="82500" data-suffix="">0</div>
+      <div class="stat-label">Stadium Capacity</div>
+    </div>
+    <div class="stat-card glass">
+      <div class="stat-value" data-target="4" data-suffix="">0</div>
+      <div class="stat-label">Active Gates</div>
+    </div>
+    <div class="stat-card glass">
+      <div class="stat-value" data-target="5" data-suffix="">0</div>
+      <div class="stat-label">Languages Supported</div>
+    </div>
+    <div class="stat-card glass">
+      <div class="stat-value" data-target="99" data-suffix="%">0</div>
+      <div class="stat-label">System Uptime</div>
+    </div>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature-card glass">
+      <div class="feature-icon">🧭</div>
+      <h3>Smart Navigation</h3>
+      <p>AI-generated directions to gates, restrooms, food courts and emergency exits.</p>
+    </div>
+    <div class="feature-card glass">
+      <div class="feature-icon">👥</div>
+      <h3>Crowd Management</h3>
+      <p>Live crowd levels and wait times so fans can pick the fastest route in.</p>
+    </div>
+    <div class="feature-card glass">
+      <div class="feature-icon">♿</div>
+      <h3>Accessibility First</h3>
+      <p>Wheelchair routes, voice assistance and large-text mode for every fan.</p>
+    </div>
+    <div class="feature-card glass">
+      <div class="feature-icon">🚌</div>
+      <h3>Transportation</h3>
+      <p>Live parking, metro and bus status with the best route recommendation.</p>
+    </div>
+    <div class="feature-card glass">
+      <div class="feature-icon">🌱</div>
+      <h3>Sustainability</h3>
+      <p>Recycling bin locations, energy tips and real-time waste monitoring.</p>
+    </div>
+    <div class="feature-card glass">
+      <div class="feature-icon">🌐</div>
+      <h3>Multilingual Assistant</h3>
+      <p>Instant translations in English, Spanish, French, Arabic and Hindi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- AI CHATBOT -->
+<section id="chatbot" class="section">
+  <div class="section-header">
+    <h2>AI Chat Assistant</h2>
+    <p>Ask anything about the stadium - powered by Google Gemini</p>
+  </div>
+
+  <div class="chat-panel glass">
+    <div class="chat-header">
+      <div class="chat-header-title">
+        <span class="chat-avatar">⚽</span>
+        <div>
+          <div class="chat-title">StadiumGPT AI</div>
+          <div class="chat-status"><span class="status-dot"></span> Online</div>
+        </div>
+      </div>
+      <select id="chat-language" class="lang-dropdown">
+        <option value="English">English</option>
+        <option value="Spanish">Spanish</option>
+        <option value="French">French</option>
+        <option value="Arabic">Arabic</option>
+        <option value="Hindi">Hindi</option>
+      </select>
+    </div>
+
+    <div class="chat-messages" id="chat-messages">
+      <div class="message message-bot">
+        <div class="message-bubble">
+          Hi! I'm StadiumGPT AI. Ask me about gates, restrooms, crowd levels, parking,
+          transportation, accessibility or translations. Try: "Where is Gate B?"
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-suggestions" id="chat-suggestions">
+      <button class="suggestion-chip">Where is Gate B?</button>
+      <button class="suggestion-chip">Find nearest restroom</button>
+      <button class="suggestion-chip">Translate Welcome into Spanish</button>
+      <button class="suggestion-chip">Which gate has less crowd?</button>
+      <button class="suggestion-chip">Guide me to my seat</button>
+      <button class="suggestion-chip">Emergency exit?</button>
+    </div>
+
+    <div class="chat-input-row">
+      <button id="mic-btn" class="icon-btn" title="Voice input" aria-label="Start voice input">🎤</button>
+      <input type="text" id="chat-input" placeholder="Type your question..." autocomplete="off" />
+      <button id="send-btn" class="btn btn-gradient btn-small">Send</button>
+    </div>
+  </div>
+</section>
+
+<!-- NAVIGATION ASSISTANT -->
+<section id="navigation" class="section">
+  <div class="section-header">
+    <h2>Stadium Navigation</h2>
+    <p>Find gates and facilities, then get AI-generated directions</p>
+  </div>
+
+  <div class="nav-grid">
+    <div class="glass nav-map-card">
+      <h3>Stadium Map</h3>
+      <div class="stadium-map" id="stadium-map">
+        <div class="field-marker">⚽ FIELD</div>
+      </div>
+    </div>
+
+    <div class="glass nav-list-card">
+      <h3>Facilities Directory</h3>
+      <div class="facility-filters" id="facility-filters">
+        <button class="filter-chip active" data-filter="all">All</button>
+        <button class="filter-chip" data-filter="gate">Gates</button>
+        <button class="filter-chip" data-filter="restroom">Restrooms</button>
+        <button class="filter-chip" data-filter="medical">Medical</button>
+        <button class="filter-chip" data-filter="exit">Exits</button>
+      </div>
+      <div class="facility-list" id="facility-list">
+        <!-- populated by JS -->
+      </div>
+      <div class="directions-box glass" id="directions-box">
+        <strong>Directions:</strong>
+        <p id="directions-text">Select a location above to generate AI directions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CROWD DASHBOARD -->
+<section id="crowd" class="section">
+  <div class="section-header">
+    <h2>Crowd Management Dashboard</h2>
+    <p>Live crowd levels and estimated wait times per gate</p>
+  </div>
+
+  <div class="crowd-summary glass" id="crowd-summary">
+    <!-- populated by JS -->
+  </div>
+
+  <div class="crowd-grid" id="crowd-grid">
+    <!-- populated by JS -->
+  </div>
+</section>
+
+<!-- ACCESSIBILITY -->
+<section id="accessibility" class="section">
+  <div class="section-header">
+    <h2>Accessibility</h2>
+    <p>Inclusive tools so every fan enjoys the match</p>
+  </div>
+
+  <div class="accessibility-grid">
+    <div class="glass access-card">
+      <div class="feature-icon">🦽</div>
+      <h3>Wheelchair Routes</h3>
+      <p>Step-free paths from parking and gates directly to accessible seating and restrooms.</p>
+      <button class="btn btn-outline btn-small" id="wheelchair-route-btn">Show Wheelchair Route</button>
+      <p class="access-output" id="wheelchair-output"></p>
+    </div>
+
+    <div class="glass access-card">
+      <div class="feature-icon">🔊</div>
+      <h3>Voice Assistance</h3>
+      <p>Have any message read aloud using your browser's built-in speech synthesis.</p>
+      <textarea id="voice-text-input" class="voice-textarea" placeholder="Type text to hear it spoken...">Welcome to the stadium. Gate B has moderate crowd with a twelve minute wait.</textarea>
+      <button class="btn btn-gradient btn-small" id="speak-btn">🔊 Speak</button>
+      <button class="btn btn-outline btn-small" id="stop-speak-btn">Stop</button>
+    </div>
+
+    <div class="glass access-card">
+      <div class="feature-icon">🔠</div>
+      <h3>Large Text Mode</h3>
+      <p>Increase text size across the whole app for improved readability.</p>
+      <button class="btn btn-outline btn-small" id="large-text-toggle">Toggle Large Text</button>
+    </div>
+
+    <div class="glass access-card">
+      <div class="feature-icon">🚨</div>
+      <h3>Emergency Contact</h3>
+      <p>Stadium safety and medical teams are available 24/7 during events.</p>
+      <div class="emergency-contact">
+        <div>📞 Stadium Security: <strong>+1 (800) 555-0126</strong></div>
+        <div>🚑 Medical Emergency: <strong>+1 (800) 555-0199</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSPORTATION -->
+<section id="transportation" class="section">
+  <div class="section-header">
+    <h2>Transportation</h2>
+    <p>Parking, metro and bus status with smart route recommendations</p>
+  </div>
+
+  <div class="transport-grid" id="transport-grid">
+    <!-- populated by JS -->
+  </div>
+</section>
+
+<!-- SUSTAINABILITY -->
+<section id="sustainability" class="section">
+  <div class="section-header">
+    <h2>Sustainability</h2>
+    <p>Building a greener FIFA World Cup 2026</p>
+  </div>
+
+  <div class="sustainability-grid" id="sustainability-grid">
+    <!-- populated by JS -->
+  </div>
+</section>
+
+<!-- ADMIN DASHBOARD -->
+<section id="admin" class="section">
+  <div class="section-header">
+    <h2>Admin Dashboard</h2>
+    <p>Real-time operational intelligence for venue staff</p>
+  </div>
+
+  <div class="admin-grid" id="admin-grid">
+    <!-- populated by JS -->
+  </div>
+</section>
+
+</main>
+
+<!-- Floating AI Chat Button -->
+<button id="floating-chat-btn" class="floating-chat-btn" title="Chat with StadiumGPT AI" aria-label="Open chat with StadiumGPT AI">
+  💬
+</button>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-icon">⚽</span> StadiumGPT <span class="brand-accent">AI</span>
+    </div>
+    <p>Your Smart AI Companion for FIFA World Cup 2026</p>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#chatbot">AI Chat</a>
+      <a href="#admin">Admin</a>
+    </div>
+    <p class="footer-copy">Built for hackathon demo purposes. &copy; 2026 StadiumGPT AI.</p>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

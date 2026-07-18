@@ -1,0 +1,144 @@
+{
+  "stadium_name": "MetLife Stadium - FIFA World Cup 2026",
+  "gates": [
+    {
+      "id": "gate_a",
+      "name": "Gate A",
+      "location": "North Entrance",
+      "crowd_level": "High",
+      "wait_time_minutes": 25,
+      "coordinates": { "x": 120, "y": 60 }
+    },
+    {
+      "id": "gate_b",
+      "name": "Gate B",
+      "location": "East Entrance",
+      "crowd_level": "Medium",
+      "wait_time_minutes": 12,
+      "coordinates": { "x": 320, "y": 140 }
+    },
+    {
+      "id": "gate_c",
+      "name": "Gate C",
+      "location": "South Entrance",
+      "crowd_level": "Low",
+      "wait_time_minutes": 4,
+      "coordinates": { "x": 200, "y": 320 }
+    },
+    {
+      "id": "gate_d",
+      "name": "Gate D",
+      "location": "West Entrance",
+      "crowd_level": "Medium",
+      "wait_time_minutes": 15,
+      "coordinates": { "x": 40, "y": 200 }
+    }
+  ],
+  "facilities": [
+    {
+      "id": "parking",
+      "name": "Parking",
+      "type": "Parking",
+      "status": "65% Full",
+      "coordinates": { "x": 20, "y": 20 }
+    },
+    {
+      "id": "food_court",
+      "name": "Food Court",
+      "type": "Food",
+      "status": "Open",
+      "coordinates": { "x": 250, "y": 220 }
+    },
+    {
+      "id": "medical_center",
+      "name": "Medical Center",
+      "type": "Medical",
+      "status": "Available",
+      "coordinates": { "x": 180, "y": 100 }
+    },
+    {
+      "id": "restroom_1",
+      "name": "Restroom - Level 1",
+      "type": "Restroom",
+      "status": "Available",
+      "coordinates": { "x": 150, "y": 180 }
+    },
+    {
+      "id": "restroom_2",
+      "name": "Restroom - Level 2",
+      "type": "Restroom",
+      "status": "Busy",
+      "coordinates": { "x": 300, "y": 60 }
+    },
+    {
+      "id": "emergency_exit_1",
+      "name": "Emergency Exit 1",
+      "type": "Emergency Exit",
+      "status": "Clear",
+      "coordinates": { "x": 10, "y": 300 }
+    },
+    {
+      "id": "emergency_exit_2",
+      "name": "Emergency Exit 2",
+      "type": "Emergency Exit",
+      "status": "Clear",
+      "coordinates": { "x": 360, "y": 300 }
+    }
+  ],
+  "crowd_summary": {
+    "overall_level": "Medium",
+    "total_fans": 68450,
+    "capacity": 82500,
+    "occupancy_percent": 83
+  },
+  "transportation": {
+    "parking": {
+      "capacity_percent_full": 65,
+      "available_spots": 1120,
+      "total_spots": 3200
+    },
+    "metro": {
+      "status": "Running",
+      "next_arrival_minutes": 6,
+      "line": "Meadowlands Express"
+    },
+    "bus": {
+      "status": "Running",
+      "next_arrival_minutes": 9,
+      "route": "Fan Shuttle 26"
+    },
+    "recommended_route": "Metro (Meadowlands Express) is fastest - 6 min wait, avoids Gate A congestion."
+  },
+  "sustainability": {
+    "recycling_bins": [
+      { "location": "Near Gate B", "fill_level_percent": 40 },
+      { "location": "Food Court", "fill_level_percent": 78 },
+      { "location": "Near Gate D", "fill_level_percent": 22 }
+    ],
+    "energy_tips": [
+      "Digital tickets reduce paper waste - use the app instead of printing.",
+      "LED floodlights in use, cutting energy consumption by 40%.",
+      "Refill your water bottle at hydration stations instead of buying plastic bottles.",
+      "Public transit reduces the carbon footprint of your match day by up to 60%."
+    ],
+    "waste_monitoring": {
+      "total_waste_kg_today": 1240,
+      "recycled_percent": 58,
+      "landfill_percent": 42
+    }
+  },
+  "admin_dashboard": {
+    "current_crowd": "83% Capacity",
+    "parking": "65% Full",
+    "medical_alerts": 1,
+    "security_alerts": 0,
+    "transportation": "Normal",
+    "weather": {
+      "condition": "Partly Cloudy",
+      "temperature_c": 26,
+      "humidity_percent": 55
+    },
+    "system_health": "All Systems Operational"
+  },
+  "languages_supported": ["English", "Spanish", "French", "Arabic", "Hindi"]
+}
